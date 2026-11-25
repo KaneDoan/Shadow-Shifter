@@ -24,7 +24,7 @@ Source: import `game/project.godot` in Godot 4.7, then press F6 on main.tscn or 
 | R | Restart immediately |
 | Esc | Pause / resume |
 | F1 | Controls and rules |
-| M | Mute / unmute |
+| M | Mute / unmute (sound and music) |
 
 Purple rings are shadows; dim rings are inactive. Walls and closed doors block shifts. Hidden riders are safe. Exposed characters die from one valid hit. Watch enemy wind-ups, emerge behind them and strike. The gatekeeper carries a key if you choose a lethal approach. Dead route carriers have alternate walking paths. Ranked results distinguish Ghost, Silent Blade and Messy Success; best times save locally.
 

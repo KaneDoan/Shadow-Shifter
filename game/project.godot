@@ -19,6 +19,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 RunStats="*res://core/run_stats.gd"
+Music="*res://core/music.gd"
 
 [display]
 

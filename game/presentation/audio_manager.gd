@@ -3,23 +3,14 @@ extends Node
 var enabled := true
 var muted := false
 var streams: Dictionary = {}
-var ambience: AudioStreamPlayer
 
 func _ready() -> void:
 	muted = AudioServer.is_bus_mute(0)
 	if not enabled:
 		return
-	for name in ["slash", "shift", "impact", "death", "switch", "door", "key", "alarm", "win", "ambience"]:
+	for name in ["slash", "shift", "impact", "death", "switch", "door", "key", "alarm", "win"]:
 		streams[name] = load("res://assets/audio/%s.wav" % name)
-	ambience = AudioStreamPlayer.new()
-	var pad: AudioStreamWAV = streams["ambience"]
-	pad.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	pad.loop_begin = 0
-	pad.loop_end = int(pad.get_length() * pad.mix_rate)
-	ambience.stream = pad
-	ambience.volume_db = -23.0
-	add_child(ambience)
-	ambience.play()
+	# The synth pad is retired: core/music.gd now plays the stealth track.
 
 func play(name: String, volume: float = -11.0) -> void:
 	if not enabled or not streams.has(name):

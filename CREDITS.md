@@ -50,6 +50,10 @@ The cover and title-screen art (`press/cover_art_main.png`, `game/assets/ui/cove
 
 Five effect atlases exported from the user's `D:/Pixelfx` checkout (Patch Pixel / pixelfx): sword slash, poof recolored for shifting, bullet impact, shadow flames and torch. Source ids, recolor options and local inspection sheets are recorded in `game/assets/fx/manifest.json`. The MIT license and upstream notices, including Hugo Duprez / Sprite Fusion attribution for adapted effects, are retained in `game/assets/licenses/pixelfx-LICENSE` and `pixelfx-NOTICE.md`. Stock actors are excluded from the exported atlases. Game playback deliberately accelerates some cosmetic effects to match the approved combat timing; gameplay hitboxes remain independent.
 
+## Music
+
+The looping background track (`game/assets/music/stealth.ogg`) is `Stealth.mp3` from the developer's music library (`D:/Game Assets/Music/`), re-encoded to Ogg Vorbis. It plays through `game/core/music.gd` and carries on across restarts.
+
 ## Sound and custom drawing
 
-The nine short sound cues and sixteen-second ambient pad are original deterministic synthesis created for this project with `tools/make_audio.py`. UI, landmark shapes, shadow rings, danger indicators and map composition are custom code-assisted work.
+The nine short sound cues are original deterministic synthesis created for this project with `tools/make_audio.py`. (Its sixteen-second ambient pad, `ambience.wav`, is no longer played.) UI, landmark shapes, shadow rings, danger indicators and map composition are custom code-assisted work.
