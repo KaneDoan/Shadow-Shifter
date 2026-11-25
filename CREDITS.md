@@ -42,6 +42,10 @@ The assassin (Ruby Azazel) is the user's own character design, generated as pixe
 
 The shadow dash icon (`game/assets/ui/dash_icon.png`) was generated with PixelLab in the game's UI palette. Player animations were regenerated in PixelLab's skeleton mode; the import script builds the idle from the still pose and snaps every frame to its colours so the face stays consistent.
 
+## Cover art
+
+The cover and title-screen art (`press/cover_art_main.png`, `game/assets/ui/cover_art.png`) was created and designed by the developer. `tools/make_cover.py` adds the title lettering for the itch.io cover.
+
 ## Pixel effects
 
 Five effect atlases exported from the user's `D:/Pixelfx` checkout (Patch Pixel / pixelfx): sword slash, poof recolored for shifting, bullet impact, shadow flames and torch. Source ids, recolor options and local inspection sheets are recorded in `game/assets/fx/manifest.json`. The MIT license and upstream notices, including Hugo Duprez / Sprite Fusion attribution for adapted effects, are retained in `game/assets/licenses/pixelfx-LICENSE` and `pixelfx-NOTICE.md`. Stock actors are excluded from the exported atlases. Game playback deliberately accelerates some cosmetic effects to match the approved combat timing; gameplay hitboxes remain independent.

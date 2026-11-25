@@ -51,7 +51,7 @@
 - `game/ui/game_ui.gd`: title, controls, objectives, context prompt, alert HUD, pause and results.
 - `game/tests/test_runner.gd`: headless behavior and scene integration runner (`--suite=rules|shadow|combat|mission|presentation|all`).
 - `tools/prepare_assets.py`, `tools/export_fx.mjs`: selected asset extraction, provenance, audio and PixelFX exports; no bulk import of the entire libraries.
-- `game/export_presets.cfg`, `README.md`, `CREDITS.md`, `docs/IMPLEMENTATION.md`, `docs/REFERENCE_NOTES.md`: build instructions, deliverables, credits, GDD amendments and verified native reference notes.
+- `game/export_presets.cfg`, `README.md`, `CREDITS.md`, `docs/IMPLEMENTATION.md`: build instructions, deliverables, credits and GDD amendments.
 
 ## Task 1: Project, assets and shared geometry
 

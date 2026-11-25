@@ -4,14 +4,14 @@ Status: approved by the user on 23 Nov 2026; implementation in progress.
 
 ## Intent and source
 
-Build a complete, playable Godot mission combining ShadowShift's shadow-riding stealth puzzle with responsive, lethal sword combat inspired by Katana ZERO. The user selected the top-down hybrid approach. The source specification is `Shadow_Shift_Game_Design_Document_v0.2.docx` in this project folder. The amendments below are proposed builder decisions, rather than requirements attributed to that document.
+Build a complete, playable Godot mission combining ShadowShift's shadow-riding stealth puzzle with responsive, lethal one-hit sword combat. The user selected the top-down hybrid approach. The source specification is `Shadow_Shift_Game_Design_Document_v0.2.docx` in this project folder. The amendments below are proposed builder decisions, rather than requirements attributed to that document.
 
-The Katana ZERO recovery currently lives at `D:/Game Decompile/Katana`. Use its recovered player/combat functions as behavioral reference, retaining evidence of what was inspected. Native pseudocode has uncertain field names and types; it does not establish exact original GML tuning values. Implement the game in new Godot GDScript, using the supplied asset libraries and custom effects.
+Implement the game in new Godot GDScript, using the supplied asset libraries and custom effects.
 
 ## Approaches and selected direction
 
 1. **Top-down hybrid — selected by the user.** Preserve the GDD's authored shadow graph, moving guard anchors, four-area manor and escape puzzle. Add short sword attacks and telegraphed enemy attacks. This preserves the central stealth mechanic while giving the lethal route active combat.
-2. **Side-view action adaptation — considered.** Would match Katana ZERO's perspective but require a different map, platforming, patrol logic and shadow routes. The user selected the top-down alternative.
+2. **Side-view action adaptation — considered.** Would suit a side-on action game but require a different map, platforming, patrol logic and shadow routes. The user selected the top-down alternative.
 
 ## Deliverable and scope
 
