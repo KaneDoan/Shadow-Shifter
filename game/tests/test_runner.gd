@@ -156,6 +156,7 @@ func _test_shadow() -> void:
 	var stage := Node2D.new()
 	root.add_child(stage)
 	var system = load("res://systems/shadow_system.gd").new()
+	system.cooldown = 0.0
 	stage.add_child(system)
 	var player = load("res://actors/player.gd").new()
 	player.position = Vector2(100, 100)
@@ -428,8 +429,12 @@ func _test_mission() -> void:
 	current_scene = mission
 	await settle()
 	Engine.time_scale = 8.0
-	check(mission.enemies.size() == 11, "ten guards plus Lord Oswald exist")
-	check(mission.player.is_hidden() and mission.player.current_anchor == mission.anchors["cart"], "mission starts safely hidden in the kitchen garden")
+	check(mission.enemies.size() == 13, "twelve guards plus Lord Oswald exist")
+	check(not mission.player.is_hidden() and mission.player.global_position.distance_to(mission.Data.START) < 1.0, "mission starts in plain sight in the kitchen garden")
+	check(mission.player.marker_time > 0.0, "a marker points out the player at the start")
+	check(is_equal_approx(mission.shadow_system.reach, 125.0) and is_equal_approx(mission.shadow_system.cooldown, 2.0), "shadow dash has 125 px range and a 2 s cooldown")
+	check(mission.player.request_shift(mission.anchors["cart"]) and not mission.player.request_shift(mission.anchors["hedge"]), "dash cannot be used again during its cooldown")
+	mission.shadow_system.cooldown_left = 0.0
 	check(not mission.anchors["curtain"].active and not mission.enemies["oswald"].shadow_anchor.active, "study shadows start inactive")
 	var ghost_ok: bool = await complete_ghost_route(mission)
 	check(ghost_ok and mission.phase == "won", "actual shadow-riding ghost route completes")
@@ -443,7 +448,7 @@ func _test_mission() -> void:
 	check(is_instance_valid(mission) and mission.phase == "playing", "restart reloads actual mission scene")
 	check(mission.stats.restarts == prior_restarts + 1, "restart counter survives reload")
 	check(not mission.lights_off and not mission.alarm.active and mission.guards_killed == 0, "restart resets switch, alarm and kills")
-	check(mission.player.is_hidden() and not mission.player.has_gate_key, "restart restores hidden spawn and clears key")
+	check(not mission.player.is_hidden() and mission.player.global_position.distance_to(mission.Data.START) < 1.0 and not mission.player.has_gate_key, "restart restores spawn and clears key")
 	check(not mission.doors["gate"].is_open and mission.doors["gate"].locked, "restart restores locked gate")
 	var all_alive := true
 	for enemy in mission.enemies.values():
@@ -471,7 +476,7 @@ func _test_mission() -> void:
 	await settle()
 
 func shift_when_reachable(mission: Node, anchor: Node, seconds: float = 40.0) -> bool:
-	var available: bool = await wait_for(func(): return mission.player.is_alive() and mission.shadow_system.can_shift(mission.player, anchor), seconds)
+	var available: bool = await wait_for(func(): return mission.player.is_alive() and mission.shadow_system.is_ready() and mission.shadow_system.can_shift(mission.player, anchor), seconds)
 	if not available:
 		printerr("SCENARIO: no route to ", anchor.anchor_id)
 		return false
@@ -487,13 +492,13 @@ func finish_from_statue(mission: Node) -> bool:
 		printerr("SCENARIO: lamp interaction failed")
 		return false
 	check(mission.lights_off and mission.anchors["curtain"].active and mission.enemies["oswald"].shadow_anchor.active, "lamp activates curtain and Oswald anchors")
-	if not player.request_shift(mission.anchors["cupboard"]):
+	if not await shift_when_reachable(mission, mission.anchors["cupboard"]):
 		return false
 	if not await shift_when_reachable(mission, mission.enemies["watchman"].shadow_anchor):
 		return false
 	if not await shift_when_reachable(mission, mission.anchors["statue"]):
 		return false
-	if not player.request_shift(mission.anchors["bench"]):
+	if not await shift_when_reachable(mission, mission.anchors["bench"]):
 		return false
 	if not await shift_when_reachable(mission, mission.enemies["bodyguard"].shadow_anchor):
 		return false
@@ -506,13 +511,13 @@ func finish_from_statue(mission: Node) -> bool:
 func cross_servants_wing(mission: Node) -> bool:
 	# Opening act: garden -> servants' hall -> courtyard, riding only shadows.
 	var player = mission.player
-	if not player.request_shift(mission.anchors["hedge"]):
+	if not await shift_when_reachable(mission, mission.anchors["hedge"]):
 		return false
 	if not await shift_when_reachable(mission, mission.enemies["groundskeeper"].shadow_anchor):
 		return false
 	if not await shift_when_reachable(mission, mission.anchors["woodpile"]):
 		return false
-	if not player.request_shift(mission.anchors["larder"]):
+	if not await shift_when_reachable(mission, mission.anchors["larder"]):
 		return false
 	await settle()
 	check(mission.entered_hall and mission.objective().contains("courtyard"), "entering the servants' hall advances the objective")
@@ -520,9 +525,9 @@ func cross_servants_wing(mission: Node) -> bool:
 		return false
 	if not await shift_when_reachable(mission, mission.anchors["table"]):
 		return false
-	if not player.request_shift(mission.anchors["stairs"]):
+	if not await shift_when_reachable(mission, mission.anchors["stairs"]):
 		return false
-	if not player.request_shift(mission.anchors["ivy"]):
+	if not await shift_when_reachable(mission, mission.anchors["ivy"]):
 		return false
 	await settle()
 	check(mission.reached_courtyard and not mission.alarm.active, "servants' wing crossed unseen")
@@ -531,7 +536,7 @@ func cross_servants_wing(mission: Node) -> bool:
 func complete_ghost_route(mission: Node) -> bool:
 	if not await cross_servants_wing(mission):
 		return false
-	if not mission.player.request_shift(mission.anchors["crate"]):
+	if not await shift_when_reachable(mission, mission.anchors["crate"]):
 		return false
 	if not await shift_when_reachable(mission, mission.enemies["gatekeeper"].shadow_anchor):
 		return false
@@ -566,7 +571,7 @@ func complete_lethal_gate_route(mission: Node) -> bool:
 	var player = mission.player
 	if not await cross_servants_wing(mission):
 		return false
-	if not player.request_shift(mission.anchors["crate"]):
+	if not await shift_when_reachable(mission, mission.anchors["crate"]):
 		return false
 	if not await shift_when_reachable(mission, mission.enemies["gatekeeper"].shadow_anchor):
 		return false
@@ -580,9 +585,9 @@ func complete_lethal_gate_route(mission: Node) -> bool:
 		return false
 	if not await walk_to(player, Vector2(400, 640)):
 		return false
-	if not player.request_shift(mission.anchors["foyer"]):
+	if not await shift_when_reachable(mission, mission.anchors["foyer"]):
 		return false
-	if not player.request_shift(mission.anchors["statue"]):
+	if not await shift_when_reachable(mission, mission.anchors["statue"]):
 		return false
 	return await finish_from_statue(mission)
 
@@ -636,7 +641,7 @@ func _test_presentation() -> void:
 	await settle()
 	mission = current_scene
 	check(not paused and is_equal_approx(Engine.time_scale, 1.0), "restart during paused hit-stop remains responsive")
-	check(mission.phase == "playing" and mission.player.is_hidden(), "restart restores playable hidden spawn")
+	check(mission.phase == "playing" and mission.player.is_alive() and mission.player.global_position.distance_to(mission.Data.START) < 1.0, "restart restores playable spawn")
 	check(mission.player.attack_elapsed < 0.0 and not mission.alarm.active, "restart clears attack and alarm")
 	check(get_nodes_in_group("projectiles").is_empty(), "restart removes old projectiles")
 	check(mission.stats.restarts == restart_before + 1, "paused restart counted once")
@@ -675,8 +680,8 @@ func _test_input() -> void:
 	await settle()
 	mission.phase = "title"
 	mission.ui.set_screen("title")
-	emit_mouse(Vector2(150, 239), true)
-	emit_mouse(Vector2(150, 239), false)
+	emit_mouse(Vector2(136, 194), true)
+	emit_mouse(Vector2(136, 194), false)
 	await process_frame
 	check(mission.phase == "playing", "title button receives mouse press and release")
 	mission.player.attach_anchor(mission.anchors["well"])
@@ -721,6 +726,7 @@ func _test_input() -> void:
 	check(mission.player.current_anchor == mission.anchors["crate"], "Shift plus mouse input selects clicked world anchor")
 	check(mission.player.attack_elapsed < 0.0 and mission.player.attack_buffer == 0.0, "shift input cancels sword and its buffer")
 	for index in range(2):
+		mission.shadow_system.cooldown_left = 0.0
 		mission.player.attach_anchor(mission.anchors["crate"])
 		var original = mission.enemies["watchman"]
 		original.ai_enabled = false
@@ -756,7 +762,7 @@ func _test_input() -> void:
 	await settle()
 	mission = current_scene
 	check(mission.stats.restarts == before_restarts + 1, "R input requests exactly one restart")
-	check(mission.player.is_hidden() and mission.phase == "playing", "R input restores safe playable spawn")
+	check(mission.player.global_position.distance_to(mission.Data.START) < 1.0 and mission.phase == "playing", "R input restores playable spawn")
 	mission.queue_free()
 	current_scene = null
 	await settle()

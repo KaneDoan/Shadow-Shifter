@@ -114,14 +114,15 @@ func _physics_process(delta: float) -> void:
 			attack_fired = false
 			velocity = Vector2.ZERO
 		else:
-			velocity = facing * 82.0
+			# Chasing guards close in 20% faster than before (82 px/s).
+			velocity = facing * 98.0
 			move_and_slide()
 	elif mode == Mode.INVESTIGATE:
 		investigate_time -= delta
 		var offset := last_seen - global_position
 		if offset.length() > 5.0 and can_see(last_seen):
 			facing = offset.normalized()
-			velocity = facing * 60.0
+			velocity = facing * 72.0
 			move_and_slide()
 		else:
 			velocity = Vector2.ZERO
@@ -240,3 +241,9 @@ func _draw() -> void:
 				draw_colored_polygon(warning, Color(color.r, color.g, color.b, 0.28 if attack_elapsed >= windup else 0.12))
 				draw_polyline(warning, color, 1.0)
 			draw_arc(Vector2.ZERO, 11.0, 0, TAU * minf(1.0, attack_elapsed / windup), 20, color, 1.0)
+	if is_boss:
+		# Bobbing red arrow above his crown marks the assassination target.
+		var tip := Vector2(0, -38 + sin(Time.get_ticks_msec() / 160.0) * 2.0)
+		var arrow := PackedVector2Array([tip, tip + Vector2(-6, -8), tip + Vector2(-2.5, -8), tip + Vector2(-2.5, -15), tip + Vector2(2.5, -15), tip + Vector2(2.5, -8), tip + Vector2(6, -8)])
+		draw_colored_polygon(arrow, Color("ff3b47"))
+		draw_polyline(arrow + PackedVector2Array([tip]), Color(0.18, 0.02, 0.05), 1.0)

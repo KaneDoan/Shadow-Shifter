@@ -3,7 +3,10 @@ extends Node2D
 const Rules = preload("res://core/rules.gd")
 var player
 var anchors: Array[Node] = []
-var reach := 96.0
+# Shadow dash: 30% more range than the original 96 px, but a cooldown stops spamming.
+var reach := 125.0
+var cooldown := 2.0
+var cooldown_left := 0.0
 var feedback := ""
 var feedback_time := 0.0
 var streak_from := Vector2.ZERO
@@ -23,13 +26,20 @@ func can_shift(actor: Node, anchor: Node) -> bool:
 		return false
 	return Rules.can_shift(actor.global_position, anchor.global_position, anchor.active, not line_clear(actor.global_position, anchor.global_position), reach)
 
+func is_ready() -> bool:
+	return cooldown_left <= 0.0
+
 func try_shift(actor: Node, anchor: Node) -> bool:
+	if not is_ready():
+		show_feedback("SHADOW DASH RECHARGING")
+		return false
 	if not can_shift(actor, anchor):
 		show_feedback("SHADOW UNREACHABLE")
 		return false
 	streak_from = actor.global_position
 	streak_to = anchor.global_position
 	streak_time = 0.15
+	cooldown_left = cooldown
 	actor.attach_anchor(anchor)
 	return true
 
@@ -79,6 +89,7 @@ func show_feedback(text: String) -> void:
 func _process(delta: float) -> void:
 	feedback_time = maxf(0.0, feedback_time - delta)
 	streak_time = maxf(0.0, streak_time - delta)
+	cooldown_left = maxf(0.0, cooldown_left - delta)
 	if not is_instance_valid(player):
 		return
 	var showing := Input.is_physical_key_pressed(KEY_SHIFT)
@@ -96,7 +107,11 @@ func _draw() -> void:
 	if not is_instance_valid(player):
 		return
 	if Input.is_physical_key_pressed(KEY_SHIFT):
-		draw_arc(to_local(player.global_position), reach, 0.0, TAU, 80, Color(0.65, 0.45, 1.0, 0.38), 1.0)
+		# The range ring fills in as the dash recharges.
+		var ring := Color(0.65, 0.45, 1.0, 0.38 if is_ready() else 0.16)
+		draw_arc(to_local(player.global_position), reach, 0.0, TAU, 80, ring, 1.0)
+		if not is_ready():
+			draw_arc(to_local(player.global_position), reach, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - cooldown_left / cooldown), 80, Color(0.65, 0.45, 1.0, 0.38), 1.0)
 		for anchor in anchors:
 			if is_instance_valid(anchor) and anchor.highlighted:
 				draw_line(to_local(player.global_position), to_local(anchor.global_position), Color(0.6, 0.4, 0.9, 0.24), 1.0)

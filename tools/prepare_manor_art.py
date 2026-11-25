@@ -26,8 +26,7 @@ CHARACTERS = {
               'PNG/Swordsman_lvl3/Without_shadow/Swordsman_lvl3_{anim}_without_shadow.png', (0, 2, 3)),
     'watchman': ('archer-1-3-level-pixel-top-down-sprite-character',
                  'PNG/Archer_Lvl2/Without_shadow/Archer_lvl2_{anim}_without_shadow.png', (0, 2, 3)),
-    'boss': ('free-vampire-4-direction-pixel-character-sprite-pack',
-             'PNG/Vampires1/Without_shadow/Vampires1_{anim}_without_shadow.png', (0, 3, 1)),
+    # Lord Oswald is the CraftPix King; see tools/import_king.py.
 }
 
 MANOR_PACK = 'nobles-manor-pixel-top-down-tileset-asset-pack'
@@ -75,6 +74,11 @@ for role, (pack, pattern, rows) in CHARACTERS.items():
             assert sheet.height == FRAME * 4, (member, sheet.size)
             for direction, row in zip('DSU', rows):
                 strip = sheet.crop((0, row * FRAME, sheet.width, (row + 1) * FRAME))
+                # Rows share the sheet width, so short rows are padded with blank frames.
+                frames = strip.width // FRAME
+                while frames > 1 and strip.crop(((frames - 1) * FRAME, 0, frames * FRAME, FRAME)).getbbox() is None:
+                    frames -= 1
+                strip = strip.crop((0, 0, frames * FRAME, FRAME))
                 buffer = io.BytesIO()
                 strip.save(buffer, 'PNG')
                 data = buffer.getvalue()

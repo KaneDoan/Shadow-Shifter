@@ -9,8 +9,9 @@
     "OSWALD": "Lord Oswald"
   },
   "intro": [
-    "Blackglass Manor. Midnight.\n\nAt dawn Lord Oswald sails for the coast with a ledger of every name he ever sold. Yours was one of them.",
-    "Slip into any shadow close by. Even a guard's.\nPut out the study lamp. Reach Oswald.\n\nOne strike. No witnesses."
+    "You are an assassin who can slip into shadows,\neven the shadows of other people.\n\nUse it to reach your target: Lord Oswald.",
+    "Any enemy dies in one hit.\n\nSo do you.",
+    "Move with WASD, diagonals included.\nAim with the mouse: the arrow at your feet\nshows where you face and strike."
   ],
   "lines": {
     "mission_start": [

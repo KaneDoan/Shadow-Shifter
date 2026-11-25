@@ -187,13 +187,10 @@ func _draw() -> void:
 		draw_rect(rug, Color(0.36, 0.1, 0.14, 0.82))
 		draw_rect(rug.grow(-3), Color(0.72, 0.56, 0.36, 0.7), false, 1)
 		draw_rect(rug.grow(-7), Color(0.5, 0.16, 0.2, 0.8), false, 1)
-	for room in Data.ROOMS:
-		var rectangle: Rect2 = room["rect"]
-		draw_string(ThemeDB.fallback_font, rectangle.position + Vector2(14, 24), room["name"], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.86, 0.8, 0.66, 0.55))
 	# Courtyard greenery, kept clear of the patrol line and anchors.
 	_prop(exterior_texture, Rect2(176, 450, 61, 76), Vector2(80, 540))
 	_prop(exterior_texture, Rect2(244, 455, 39, 49), Vector2(320, 760))
-	for at in [Vector2(56, 600), Vector2(248, 760), Vector2(328, 470)]:
+	for at in [Vector2(248, 760), Vector2(328, 470)]:
 		_prop(exterior_texture, Rect2(167, 322, 18, 24), at)
 	# Kitchen garden trees and shrubs.
 	_prop(exterior_texture, Rect2(176, 450, 61, 76), Vector2(752, 920))
@@ -206,6 +203,10 @@ func _draw() -> void:
 	_prop(interior_texture, Rect2(592, 181, 28, 47), Vector2(688, 968))           # Woodpile
 	_prop(interior_texture, Rect2(72, 14, 47, 58), Vector2(580, 958))             # Larder: shelves
 	_prop(interior_texture, Rect2(309, 145, 53, 33), Vector2(264, 944))           # Table
+	_prop(interior_texture, Rect2(72, 14, 47, 58), Vector2(512, 886))             # Pantry: shelves
+	_prop(exterior_texture, Rect2(4, 356, 57, 39), Vector2(192, 1064))           # Hall bench
+	_prop(exterior_texture, Rect2(244, 455, 39, 49), Vector2(60, 616))            # Shrub
+	_prop(exterior_texture, Rect2(167, 322, 18, 24), Vector2(864, 1182))          # Vegetable beds: herb pot
 	for step in range(4):
 		draw_rect(Rect2(232, 834 + step * 6, 48, 4), Color(0.3, 0.24, 0.2, 0.9 - step * 0.15))  # Back stairs
 	_prop(fountain_texture, Rect2(8, 1, 81, 79), Vector2(96, 752))                 # Well

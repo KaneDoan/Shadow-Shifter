@@ -2,7 +2,7 @@
 
 Made for the Game Off 2026 game jam (theme: Shift).
 
-A complete, replayable top-down stealth and one-hit sword mission in Blackglass Manor. Slip in through the kitchen garden and servants' hall, ride guards' shadows, extinguish the study lamp, reach Lord Oswald and escape. Detection starts combat and a timed escape alarm.
+A complete, replayable top-down stealth and one-hit sword mission in Blackglass Manor. Slip in through the kitchen garden and servants' hall, ride guards' shadows, extinguish the study lamp and assassinate Lord Oswald, the target marked with a red arrow. Detection starts combat and a timed escape alarm.
 
 ## Play
 
@@ -16,11 +16,11 @@ Source: import `game/project.godot` in Godot 4.7, then press F6 on main.tscn or 
 
 | Input | Action |
 |---|---|
-| WASD / arrows | Move while physical |
-| Mouse | Aim |
-| Shift + left click | Travel to a reachable shadow within the violet range ring |
+| WASD / arrows | Move while physical, in 8 directions (hold two keys for diagonals) |
+| Mouse | Aim; the arrow at the assassin's feet shows where she faces and strikes |
+| Shift + left click | Shadow dash to a reachable shadow within the violet range ring (2 s cooldown, shown top right) |
 | E | Emerge, interact with the lamp or unlock the gate with its key |
-| Left click / Space | Sword strike; assassinate a ridden enemy |
+| Left click / Space | Sword strike; assassinate the enemy whose shadow you ride |
 | R | Restart immediately |
 | Esc | Pause / resume |
 | F1 | Controls and rules |
@@ -30,7 +30,7 @@ Purple rings are shadows; dim rings are inactive. Walls and closed doors block s
 
 ## Story and dialogue
 
-`game/data/dialogue.json` holds the intro cards (shown once per session after Enter the Manor) and two short cutscenes: `mission_start` and `study` (confronting Lord Oswald). A cutscene plays once per run and freezes play, so neither you nor the guards move until it ends. Click, Space or Enter advances a line and Esc skips. Triggers live in `game/ui/game_ui.gd`.
+`game/data/dialogue.json` holds the intro cards (shown once per session after Start) and two short cutscenes: `mission_start` and `study` (confronting Lord Oswald). A cutscene plays once per run and freezes play, so neither you nor the guards move until it ends. Click, Space or Enter advances a line and Esc skips. Triggers live in `game/ui/game_ui.gd`.
 
 ## Verify and rebuild
 
@@ -42,8 +42,10 @@ From this folder, using the installed engine:
 & D:/Godot/Godot_v4.7-stable_win64_console.exe --headless --path game --export-release Web
 ```
 
-The 144 checks exercise geometry, real physics, riding/emergence, combat, alarm, complete ghost/key routes, reset, pause, hit-stop, keyboard/mouse delivery and guard navigation. Test saves are isolated from player progress.
+For a visual start-to-finish run (title, intro, cutscenes, ghost route, win, pause, both failure endings) with a screenshot per stage, run windowed: `& D:/Godot/Godot_v4.7-stable_win64_console.exe --path game --script tests/playtest.gd -- --out=<folder>`.
+
+The 150 checks exercise geometry, real physics, riding/emergence, combat, alarm, complete ghost/key routes, reset, pause, hit-stop, keyboard/mouse delivery and guard navigation. Test saves are isolated from player progress.
 
 Windows release was launch-tested and rendered on the local NVIDIA GPU. Web release was tested in headless Chrome with actual canvas mouse/keyboard events. Captures are in `captures/`. The unavailable native desktop-control pipe prevented automated testing of OS window focus; engine input and browser input were tested instead. Mobile/touch and gamepads are outside this prototype's scope.
 
-See `CREDITS.md` for assets and licenses, `docs/IMPLEMENTATION.md` for design decisions and `docs/REFERENCE_NOTES.md` for the decompiled reference limits. Original Word design document is preserved. Builds are local; nothing has been published remotely.
+See `CREDITS.md` for assets and licenses and `docs/IMPLEMENTATION.md` for design decisions. Original Word design document is preserved. Builds are local; nothing has been published remotely.

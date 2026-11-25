@@ -1,7 +1,9 @@
 extends RefCounted
 
 const BOUNDS := Vector2(1184, 1216)
-const START_ANCHOR := "cart"
+# The player starts in plain sight beside the handcart, so it is clear where she is.
+const START := Vector2(1104, 912)
+const TUTORIAL_ANCHOR := "cart"
 const SWITCH := Vector2(592, 96)
 const EXIT := Vector2(1136, 416)
 const ROOMS := [
@@ -23,6 +25,12 @@ static func anchors() -> Array[Dictionary]:
 		{"id": "table", "at": Vector2(264, 936), "label": "Table"},
 		{"id": "stairs", "at": Vector2(256, 848), "label": "Back Stairs"},
 		{"id": "ivy", "at": Vector2(256, 760), "label": "Ivy"},
+		{"id": "appletree", "at": Vector2(752, 928), "label": "Apple Tree"},
+		{"id": "beds", "at": Vector2(864, 1176), "label": "Vegetable Beds"},
+		{"id": "pantry", "at": Vector2(512, 880), "label": "Pantry"},
+		{"id": "hallbench", "at": Vector2(192, 1056), "label": "Bench"},
+		{"id": "shrub", "at": Vector2(60, 608), "label": "Shrub"},
+		{"id": "vase", "at": Vector2(720, 400), "label": "Vase"},
 		{"id": "well", "at": Vector2(96, 736), "label": "Well"},
 		{"id": "crate", "at": Vector2(176, 728), "label": "Crates"},
 		{"id": "foyer", "at": Vector2(448, 624), "label": "Pillar"},
@@ -44,5 +52,8 @@ static func guards() -> Array[Dictionary]:
 		{"id": "courtyard_sentry", "name": "Courtyard Sentry", "at": Vector2(272, 496), "style": "blade", "points": [Vector2(272, 496), Vector2(304, 496)], "waits": [1.5, 1.5], "faces": [Vector2.RIGHT, Vector2.RIGHT]},
 		{"id": "gallery_sentry", "name": "Gallery Sentry", "at": Vector2(704, 672), "style": "thrust", "points": [Vector2(704, 672)], "waits": [2.0], "faces": [Vector2.LEFT]},
 		{"id": "study_sentry", "name": "Study Sentry", "at": Vector2(1056, 208), "style": "shot", "visual": "watchman", "points": [Vector2(1056, 208)], "waits": [2.0], "faces": [Vector2.LEFT]},
-		{"id": "oswald", "name": "Lord Oswald", "at": Vector2(1008, 304), "style": "blade", "visual": "boss", "boss": true, "points": [Vector2(1008, 304), Vector2(1008, 368)], "waits": [2.0, 2.0], "faces": [Vector2.LEFT, Vector2.UP]}
+		{"id": "study_guard_west", "name": "Study Guard", "at": Vector2(848, 224), "style": "thrust", "points": [Vector2(848, 224), Vector2(848, 496)], "waits": [1.8, 1.8], "faces": [Vector2.RIGHT, Vector2.RIGHT]},
+		{"id": "study_guard_east", "name": "Study Guard", "at": Vector2(1040, 496), "style": "blade", "points": [Vector2(1040, 496), Vector2(1040, 272)], "waits": [1.8, 1.8], "faces": [Vector2.LEFT, Vector2.LEFT]},
+		# Oswald paces a loop around the middle of his study.
+		{"id": "oswald", "name": "Lord Oswald", "at": Vector2(896, 304), "style": "blade", "visual": "king", "boss": true, "points": [Vector2(896, 304), Vector2(976, 304), Vector2(976, 416), Vector2(896, 416)], "waits": [1.2, 1.2, 1.2, 1.2], "faces": [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]}
 	]

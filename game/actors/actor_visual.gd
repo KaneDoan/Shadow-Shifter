@@ -11,6 +11,25 @@ var clock := 0.0
 var animation_key := ""
 var sheets: Dictionary = {}
 var sprite: Sprite2D
+# Shared across actors: texture path -> number of frames that actually contain pixels.
+static var frame_counts: Dictionary = {}
+
+static func used_frames(texture: Texture2D) -> int:
+	if frame_counts.has(texture.resource_path):
+		return frame_counts[texture.resource_path]
+	var size := texture.get_height()
+	var count := maxi(1, texture.get_width() / size)
+	# Some source sheets share one width across facings and pad short rows with blank
+	# frames (the guards' facing-up idle has 4 drawn frames in a 12-frame strip).
+	# Playing those blanks made the character vanish, leaving only its shadow.
+	var image := texture.get_image()
+	if image != null:
+		if image.is_compressed():
+			image.decompress()
+		while count > 1 and image.get_region(Rect2i((count - 1) * size, 0, size, size)).is_invisible():
+			count -= 1
+	frame_counts[texture.resource_path] = count
+	return count
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -37,11 +56,11 @@ func _process(delta: float) -> void:
 	var texture: Texture2D = sheets[key]
 	if sprite.texture != texture:
 		sprite.texture = texture
-		# Sheets are horizontal strips of square frames with 2, 4, 6 or 8 frames.
+		# Sheets are horizontal strips of square frames.
 		sprite.hframes = maxi(1, texture.get_width() / texture.get_height())
 		sprite.frame = 0
 	sprite.flip_h = direction == "S" and facing.x < 0.0
-	var count := sprite.hframes
+	var count := used_frames(texture)
 	# Fixed loop durations keep timing stable whatever the frame count of a sheet.
 	var fps := 10.0 if moving else float(count) / 1.4
 	if attacking:

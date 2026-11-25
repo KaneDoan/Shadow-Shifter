@@ -23,6 +23,8 @@ var eject_timer := -1.0
 var attack_elapsed := -1.0
 var attack_direction := Vector2.RIGHT
 var swing_hits: Dictionary = {}
+var marker_time := 0.0
+var facing_marker: Node2D
 
 func _ready() -> void:
 	add_to_group("player")
@@ -38,6 +40,10 @@ func _ready() -> void:
 	# The assassin sprite carries her own crimson-and-black palette, so it is not tinted.
 	visual.tint = Color.WHITE
 	add_child(visual)
+	# Added after the sprite so the facing arrow stays visible when she aims upward.
+	facing_marker = Node2D.new()
+	facing_marker.draw.connect(_draw_facing_marker)
+	add_child(facing_marker)
 	last_safe_position = global_position
 
 func is_hidden() -> bool:
@@ -65,6 +71,7 @@ func attach_anchor(anchor: Node) -> void:
 	visual.attacking = false
 	eject_timer = -1.0
 	visual.visible = false
+	facing_marker.queue_redraw()
 	shifted.emit(from_pos, global_position)
 
 func emerge() -> bool:
@@ -130,6 +137,7 @@ func take_hit(source: Node) -> bool:
 	attack_elapsed = -1.0
 	visual.dead = true
 	visual.attacking = false
+	facing_marker.queue_redraw()
 	died.emit(source)
 	return true
 
@@ -169,6 +177,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
+	if marker_time > 0.0:
+		marker_time = maxf(0.0, marker_time - delta)
+		queue_redraw()
 	if state == State.DEAD:
 		return
 	if is_hidden():
@@ -199,8 +210,29 @@ func _physics_process(delta: float) -> void:
 	last_safe_position = global_position
 	visual.facing = aim_direction
 	visual.moving = velocity.length_squared() > 4.0
+	facing_marker.queue_redraw()
+
+func _draw_facing_marker() -> void:
+	if state != State.PHYSICAL:
+		return
+	# Arrow around her feet pointing where the mouse aims, which is where she strikes.
+	var side := aim_direction.orthogonal()
+	var tip := aim_direction * 25.0
+	var base := aim_direction * 17.0
+	var arrow := PackedVector2Array([tip, base + side * 5.0, base + aim_direction * 2.5, base - side * 5.0])
+	facing_marker.draw_colored_polygon(arrow, Color(0.78, 0.62, 1.0, 0.8))
+	facing_marker.draw_polyline(arrow + PackedVector2Array([tip]), Color(0.08, 0.04, 0.16, 0.85), 1.0)
 
 func _draw() -> void:
+	if marker_time > 0.0:
+		# "You are here" arrow above her head; it fades out over the last second.
+		var alpha := minf(1.0, marker_time)
+		var bob := sin(marker_time * 6.0) * 3.0
+		var tip := Vector2(0, -50 + bob)
+		var colour := Color(0.85, 0.7, 1.0, alpha)
+		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-7, -9), tip + Vector2(-3, -9), tip + Vector2(-3, -17), tip + Vector2(3, -17), tip + Vector2(3, -9), tip + Vector2(7, -9)]), colour)
+		draw_polyline(PackedVector2Array([tip, tip + Vector2(-7, -9), tip + Vector2(-3, -9), tip + Vector2(-3, -17), tip + Vector2(3, -17), tip + Vector2(3, -9), tip + Vector2(7, -9), tip]), Color(0.1, 0.05, 0.2, alpha), 1.0)
+		draw_string(ThemeDB.fallback_font, tip + Vector2(-10, -21), "YOU", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, colour)
 	if attack_elapsed >= 0.04 and attack_elapsed <= 0.2:
 		var t := clampf((attack_elapsed - 0.04) / 0.16, 0.0, 1.0)
 		var start := attack_direction.angle() - 1.05 + t * 1.5

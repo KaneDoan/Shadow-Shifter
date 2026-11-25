@@ -342,96 +342,6 @@
     "sha256": "4ba2830adf26909fd0350bb815c17e2d8581aeeed59c98dbd5e055ec9b6dbfca"
   },
   {
-    "file": "game\\assets\\characters\\boss\\D_idle.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Idle_without_shadow.png (row 0)",
-    "sha256": "3971435630377fb6243002b9c0680a8f3870aa7a57010b287161f4b265a0d41e"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\S_idle.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Idle_without_shadow.png (row 3)",
-    "sha256": "66d4985e253cb2405a340ec64ede20eada1de03fd4368d5ab8a124e0024fcf61"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\U_idle.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Idle_without_shadow.png (row 1)",
-    "sha256": "ff5a97f735e60e888fec58273827b7d2e36d9f8f331a2363d7846b2211588e4e"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\D_walk.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Walk_without_shadow.png (row 0)",
-    "sha256": "4a4fa9437d8b30b8bde1b65971d2fe1a1e9fcb295477a784c6febd61958943ae"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\S_walk.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Walk_without_shadow.png (row 3)",
-    "sha256": "12f278d1a4ceec26df63ef782c1650de1acbf4636ffbfa43fa0d47df21ba90ff"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\U_walk.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Walk_without_shadow.png (row 1)",
-    "sha256": "492e232abf3db864ec7d740013ebaf6f7d874f32161ee3b7ee94f9c77be9aac5"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\D_attack.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Attack_without_shadow.png (row 0)",
-    "sha256": "fe00fbd89c8aec157ed5942146825c7fbbb118d7c7a12bea6b70ad1d9dfbbc46"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\S_attack.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Attack_without_shadow.png (row 3)",
-    "sha256": "cd620dabf7738d29645b3764b10cf01ca7bffae41472a546794d9f7be7625e87"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\U_attack.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Attack_without_shadow.png (row 1)",
-    "sha256": "8c27f8882a1e39d24a8dcf5785f67997ef81e3c859501570d311c5fd36ec3f17"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\D_hurt.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Hurt_without_shadow.png (row 0)",
-    "sha256": "1eba42e65e13a991103446bc614ef434db95a05ee801ce97e464087855636390"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\S_hurt.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Hurt_without_shadow.png (row 3)",
-    "sha256": "db1020be14ae5491e192f7ed46804928e27f3e8bc25d03cf7614a42848788a18"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\U_hurt.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Hurt_without_shadow.png (row 1)",
-    "sha256": "293060f600fbd012a1bc0f9ffa55da24952712fdb33aa518b509a7d4dc0f3dd7"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\D_death.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Death_without_shadow.png (row 0)",
-    "sha256": "dd3f836ae5b081237fa3ba35f9b2b566145fa3ee4f73840a17d4e4bea2c940de"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\S_death.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Death_without_shadow.png (row 3)",
-    "sha256": "034c64ab65b6670354520a42604148dcee8fa3a41f02b6a7b78655ff9d8238f5"
-  },
-  {
-    "file": "game\\assets\\characters\\boss\\U_death.png",
-    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\free-vampire-4-direction-pixel-character-sprite-pack\\craftpix-net-208004-free-vampire-4-direction-pixel-character-sprite-pack.zip",
-    "member": "PNG/Vampires1/Without_shadow/Vampires1_Death_without_shadow.png (row 1)",
-    "sha256": "8a7cec0a7a833efe6959a58bab534daa1e8897fec9c3d6eae8d816473ad6c1c6"
-  },
-  {
     "file": "game\\assets\\environment\\manor\\walls_floor.png",
     "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\nobles-manor-pixel-top-down-tileset-asset-pack\\craftpix-net-653272-nobles-manor-pixel-top-down-tileset-asset-pack.zip",
     "member": "PNG/Walls_floor.png",
@@ -466,5 +376,95 @@
     "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\simplified-medieval-gothic-pixel-font-for-video-games\\craftpix-net-282908-simplified-medieval-gothic-pixel-font-for-video-games.zip",
     "member": "Simplified Gothic Regular.otf",
     "sha256": "afcfc18bd4d0edd2279e5e34976a390de9a4340f06f33439776a9373d861ab45"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\D_idle.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "cedc0a34cb16b7382c5550931070d101df25ddb3691964d8baf43b73a0b18d98"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\S_idle.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "cedc0a34cb16b7382c5550931070d101df25ddb3691964d8baf43b73a0b18d98"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\U_idle.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "cedc0a34cb16b7382c5550931070d101df25ddb3691964d8baf43b73a0b18d98"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\D_walk.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Walk.png (halved)",
+    "sha256": "1fe19a7abe9babdc82f3a84a97d317f19a7aa2bca32b16cf45ba99ca654a24e9"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\S_walk.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Walk.png (halved)",
+    "sha256": "1fe19a7abe9babdc82f3a84a97d317f19a7aa2bca32b16cf45ba99ca654a24e9"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\U_walk.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Walk.png (halved)",
+    "sha256": "1fe19a7abe9babdc82f3a84a97d317f19a7aa2bca32b16cf45ba99ca654a24e9"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\D_attack.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Attack.png (halved)",
+    "sha256": "9ba0c7b79f9d0c3053984b33936210c43fdde881f06a2a50ff73d2434c7382e9"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\S_attack.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Attack.png (halved)",
+    "sha256": "9ba0c7b79f9d0c3053984b33936210c43fdde881f06a2a50ff73d2434c7382e9"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\U_attack.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Attack.png (halved)",
+    "sha256": "9ba0c7b79f9d0c3053984b33936210c43fdde881f06a2a50ff73d2434c7382e9"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\D_hurt.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "0997c17818cc6c87d1b304539c94bda52f224a2d87a6f72754540ed38baaba79"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\S_hurt.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "0997c17818cc6c87d1b304539c94bda52f224a2d87a6f72754540ed38baaba79"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\U_hurt.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "0997c17818cc6c87d1b304539c94bda52f224a2d87a6f72754540ed38baaba79"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\D_death.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "9806f296f8300ce8b77b2d74cd02986e176cc7990012df9b7fd762d40cbf07cb"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\S_death.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "9806f296f8300ce8b77b2d74cd02986e176cc7990012df9b7fd762d40cbf07cb"
+  },
+  {
+    "file": "game\\assets\\characters\\king\\U_death.png",
+    "source_archive": "D:\\Game Assets\\2D Assets\\CraftPixLibrary\\packs\\king-and-queen-pixel-art-character-sprite-pack\\craftpix-net-830108-king-and-queen-pixel-art-character-sprite-pack",
+    "member": "King/Idle.png (halved)",
+    "sha256": "9806f296f8300ce8b77b2d74cd02986e176cc7990012df9b7fd762d40cbf07cb"
   }
 ]

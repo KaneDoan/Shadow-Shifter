@@ -69,7 +69,7 @@ func _ready() -> void:
 		world.add_child(door)
 		doors[data["id"]] = door
 	player = preload("res://actors/player.gd").new()
-	player.position = anchors[Data.START_ANCHOR].position
+	player.position = Data.START
 	player.shadow_system = shadow_system
 	player.combat_system = combat_system
 	player.mission = self
@@ -95,7 +95,6 @@ func _ready() -> void:
 		enemy.died.connect(_on_enemy_died)
 		enemies[data["id"]] = enemy
 	enemies["oswald"].shadow_anchor.set_active(false)
-	player.attach_anchor(anchors[Data.START_ANCHOR])
 	camera = Camera2D.new()
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 7.0
@@ -152,6 +151,8 @@ func begin_run() -> void:
 	player.set_physics_process(true)
 	for enemy in enemies.values():
 		enemy.ai_enabled = enemy.is_alive()
+	# A bobbing arrow points out the player for the first few seconds.
+	player.marker_time = 6.0
 	ui.set_screen("playing")
 
 func _present_feedback(kind: String, at: Vector2, direction: Vector2) -> void:
@@ -202,7 +203,7 @@ func _physics_process(delta: float) -> void:
 				boss.facing = offset.normalized()
 			boss.global_position = destination
 		if alarm.remaining <= 0.0:
-			fail("Lord Oswald escaped")
+			fail("The target escaped")
 	queue_redraw()
 
 func try_interact(actor: Node) -> bool:
@@ -263,8 +264,8 @@ func _on_enemy_died(enemy: Node, source: Node) -> void:
 
 func _on_player_died(source: Node) -> void:
 	feedback_event.emit("death", player.global_position, Vector2.ZERO)
-	var name_text: String = source.display_name if is_instance_valid(source) and source.get("display_name") != null else "a lethal strike"
-	fail("Cut down by " + name_text)
+	var by_target: bool = is_instance_valid(source) and source.get("is_boss") == true
+	fail("Cut down by the target" if by_target else "Cut down by a guard")
 
 func _freeze_actors() -> void:
 	player.input_enabled = false
@@ -309,7 +310,7 @@ func _reload_scene() -> void:
 
 func objective() -> String:
 	if phase == "won":
-		return "Target eliminated. The dark remembers."
+		return "Target eliminated."
 	if alarm.active:
 		return "Intercept Lord Oswald before he escapes"
 	if not entered_hall:
@@ -325,14 +326,15 @@ func objective() -> String:
 func context_prompt() -> String:
 	if player.is_hidden():
 		if is_instance_valid(player.current_anchor) and is_instance_valid(player.current_anchor.owner_actor):
-			return "SPACE  Eliminate %s   /   E  Emerge   /   SHIFT + CLICK  Travel" % player.current_anchor.owner_actor.display_name
+			var carrier = player.current_anchor.owner_actor
+			return "LMB or SPACE  Eliminate %s   /   E  Emerge   /   SHIFT + CLICK  Travel" % ("target" if carrier.is_boss else "guard")
 		return "SHIFT + CLICK  Travel   /   E  Emerge"
 	if not lights_off and player.global_position.distance_to(Data.SWITCH) <= 48.0:
 		return "E  Extinguish chandelier"
 	for door in doors.values():
 		if player.global_position.distance_to(door.global_position) <= 48.0:
 			return "E  Open " + ("gate" if door.door_id == "gate" else "study door")
-	return "WASD  Move   /   LMB or SPACE  Strike   /   SHIFT + CLICK  Hide"
+	return "WASD  Move   /   MOUSE  Aim   /   LMB or SPACE  Strike   /   SHIFT + CLICK  Hide"
 
 func guard_total() -> int:
 	return enemies.size() - 1

@@ -5,6 +5,8 @@ const INK := Color("e9e4f6")
 const MUTED := Color("969bb7")
 const VIOLET := Color("ac7cf2")
 const CYAN := Color("99e8df")
+# Readable display font for titles, buttons and speaker names (SIL OFL, bundled).
+const DISPLAY_FONT := "res://assets/fonts/cinzel_bold.ttf"
 var mission
 var screen_mode := "playing"
 var help_return := "title"
@@ -15,26 +17,28 @@ var display_font: Font
 var dialogue: Control
 var intro_index := 0
 var intro_clock := 0.0
+var dash_icon: Texture2D = preload("res://assets/ui/dash_icon.png")
+var cover_art: Texture2D = preload("res://assets/ui/cover_art.png")
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	font = ThemeDB.fallback_font
-	# Gothic pixel font for headings, buttons and speaker names; crisp at multiples of 16 px.
-	var gothic: FontFile = load("res://assets/fonts/simplified_gothic.otf")
-	gothic.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	gothic.hinting = TextServer.HINTING_NONE
-	gothic.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	display_font = gothic
+	var display: FontFile = load(DISPLAY_FONT)
+	display.hinting = TextServer.HINTING_NONE
+	display.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	if DISPLAY_FONT.contains("pixelify"):
+		display.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	display_font = display
 	dialogue = preload("res://ui/dialogue_bar.gd").new()
 	dialogue.display_font = display_font
 	dialogue.can_advance = func(): return screen_mode == "cutscene"
 	add_child(dialogue)
-	button("Enter the Manor", Rect2(40, 222, 220, 34), ["title"], _start, true)
-	button("How to Play", Rect2(40, 268, 140, 27), ["title"], func(): show_help("title"))
-	button("Quit", Rect2(192, 268, 68, 27), ["title"], func(): get_tree().quit())
-	button("Return to the Dark", Rect2(214, 161, 212, 32), ["pause"], resume_game, true)
+	button("Start", Rect2(48, 178, 176, 32), ["title"], _start, true)
+	button("How to Play", Rect2(48, 218, 176, 28), ["title"], func(): show_help("title"))
+	button("Quit", Rect2(48, 254, 176, 28), ["title"], func(): get_tree().quit())
+	button("Resume", Rect2(214, 161, 212, 32), ["pause"], resume_game, true)
 	button("Restart Mission", Rect2(214, 202, 212, 30), ["pause"], mission.request_restart)
 	button("Controls & Rules", Rect2(214, 241, 212, 30), ["pause"], func(): show_help("pause"))
 	button("Back", Rect2(40, 305, 140, 29), ["help"], func(): set_screen(help_return))
@@ -233,9 +237,7 @@ func _draw() -> void:
 		_draw_help()
 	elif screen_mode == "pause":
 		draw_rect(Rect2(0, 0, 640, 360), Color(0.025, 0.03, 0.065, 0.88))
-		spaced("TIME HOLDS ITS BREATH", Vector2(214, 87), 9, CYAN)
 		display("Paused", Vector2(232, 136), 48)
-		label("The manor waits. So do its blades.", Vector2(213, 297), 11, MUTED)
 	else:
 		_draw_results()
 
@@ -252,32 +254,18 @@ func _draw_intro() -> void:
 	label("Click / Space to continue   -   Esc to skip", Vector2(392, 348), 9, Color(0.42, 0.42, 0.55))
 
 func _draw_title() -> void:
-	# Lighter veil than before so the manor shows through behind the menu.
-	draw_rect(Rect2(0, 0, 640, 360), Color(0.025, 0.03, 0.065, 0.74))
-	draw_rect(Rect2(0, 0, 380, 360), Color(0.02, 0.022, 0.05, 0.55))
-	draw_rect(Rect2(40, 54, 3, 19), VIOLET)
-	spaced("BLACKGLASS MANOR / MIDNIGHT", Vector2(54, 67), 9, CYAN, 1.7)
-	display("SHADOW", Vector2(37, 140), 48)
-	var logo_x := 37.0 + display_font.get_string_size("SHADOW", HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x + 4.0
-	display("SHIFT", Vector2(logo_x, 140), 48, VIOLET)
-	draw_line(Vector2(40, 157), Vector2(348, 157), Color("4b3a65"), 1)
-	label("Ride living shadows. Strike once.", Vector2(40, 182), 13, Color("c4bfd7"))
-	label("Leave no witness.", Vector2(40, 201), 13, MUTED)
-	var center := Vector2(491, 168)
-	for radius in [52.0, 70.0, 91.0]:
-		draw_arc(center, radius, clock * 0.08 + radius, clock * 0.08 + radius + 4.8, 60, Color(0.5, 0.35, 0.76, 0.24), 1)
-	var points := [Vector2(426, 104), Vector2(526, 123), Vector2(557, 211), Vector2(448, 237), center]
-	for index in range(points.size()):
-		var point: Vector2 = points[index]
-		draw_line(point, points[(index + 1) % points.size()], Color(0.52, 0.34, 0.76, 0.33), 1)
-		draw_circle(point, 5.0 + sin(clock * 2.0 + index) * 0.8, Color("49335f"))
-		draw_arc(point, 6.0, 0, TAU, 20, VIOLET, 1)
-		draw_circle(point, 1.5, CYAN)
-	draw_circle(center, 22, Color("18152e"))
-	draw_arc(center, 22, 0, TAU, 32, VIOLET, 1.5)
-	draw_line(center + Vector2(-8, 14), center + Vector2(10, -20), CYAN, 2)
-	draw_line(center + Vector2(-8, 2), center + Vector2(6, 9), Color("d8c8f4"), 2)
-	spaced("STEALTH / ONE HIT / NO SECOND CHANCES", Vector2(40, 332), 8, MUTED, 1.0)
+	# Cover art at exactly 2x (315x250 -> 630x500) so its pixels stay crisp. It is
+	# pinned to the right edge and cropped top and bottom so she sits mid-screen.
+	draw_rect(Rect2(0, 0, 640, 360), Color8(31, 35, 80))
+	draw_texture_rect(cover_art, Rect2(10, -78, 630, 500), false)
+	# Darken the left side, fading out toward her, so the title and buttons read.
+	var veil := Color(0.02, 0.022, 0.05, 0.78)
+	var clear := Color(0.02, 0.022, 0.05, 0.0)
+	draw_rect(Rect2(0, 0, 250, 360), veil)
+	draw_polygon(PackedVector2Array([Vector2(250, 0), Vector2(400, 0), Vector2(400, 360), Vector2(250, 360)]),
+		PackedColorArray([veil, clear, clear, veil]))
+	display("SHADOW", Vector2(46, 120), 40)
+	display("SHIFT", Vector2(46, 158), 40, VIOLET)
 
 func _draw_hud() -> void:
 	draw_rect(Rect2(0, 0, 640, 48), Color(0.025, 0.035, 0.065, 0.94))
@@ -301,12 +289,33 @@ func _draw_hud() -> void:
 		draw_rect(Rect2(16, feedback_y, 490, 21), Color(0.04, 0.035, 0.09, 0.85))
 		label(mission.shadow_system.feedback, Vector2(24, feedback_y + 14), 10, CYAN)
 	_draw_minimap()
-	if mission.player.current_anchor == mission.anchors[Data.START_ANCHOR] and not mission.entered_hall:
+	_draw_dash_icon()
+	if not mission.entered_hall and mission.player.global_position.distance_to(Data.START) < 140.0:
 		draw_rect(Rect2(18, 61, 322, 66), Color(0.035, 0.04, 0.085, 0.94))
 		draw_rect(Rect2(18, 61, 2, 66), VIOLET)
-		spaced("01 / LEARN TO DISAPPEAR", Vector2(29, 79), 9, VIOLET, 1)
-		label("Hold SHIFT and click the hedge's shadow.", Vector2(29, 99), 11)
-		label("Then ride the groundskeeper when his shadow comes near.", Vector2(29, 117), 10, MUTED)
+		spaced("TUTORIAL", Vector2(29, 79), 9, VIOLET, 1)
+		label("Hold SHIFT and click a shadow, like the handcart's, to hide.", Vector2(29, 99), 11)
+		label("Then ride the groundskeeper's shadow toward the hall.", Vector2(29, 117), 10, MUTED)
+
+func _draw_dash_icon() -> void:
+	# Shadow dash ability: dims and sweeps back to full while the 2 s cooldown runs.
+	var system = mission.shadow_system
+	# Lives in the top HUD bar so it never covers the play area.
+	var box := Rect2(490, 8, 32, 32)
+	draw_texture_rect(dash_icon, box, false)
+	var ready: bool = system.is_ready()
+	if not ready:
+		var fraction: float = system.cooldown_left / maxf(0.01, system.cooldown)
+		var center := box.get_center()
+		var points := PackedVector2Array([center])
+		for index in range(25):
+			var angle := -PI / 2.0 + TAU * (1.0 - fraction) + TAU * fraction * float(index) / 24.0
+			var point := center + Vector2.from_angle(angle) * 24.0
+			points.append(Vector2(clampf(point.x, box.position.x, box.end.x), clampf(point.y, box.position.y, box.end.y)))
+		draw_colored_polygon(points, Color(0.02, 0.02, 0.05, 0.72))
+		label("%.1f" % system.cooldown_left, Vector2(497, 28), 10, INK)
+	else:
+		draw_rect(box.grow(1), VIOLET, false, 1.0)
 
 func _draw_minimap() -> void:
 	# Uniform scale so rooms keep their shape; the map is taller now the wing extends south.
@@ -330,18 +339,18 @@ func _draw_minimap() -> void:
 
 func _draw_help() -> void:
 	draw_rect(Rect2(0, 0, 640, 360), Color(0.025, 0.03, 0.065, 0.97))
-	spaced("THE RULES OF THE DARK", Vector2(40, 43), 9, CYAN)
-	display("Move Like a Shadow", Vector2(40, 80), 32)
+	display("How to Play", Vector2(40, 80), 32)
 	var rows := [
-		["WASD / ARROWS", "Move in physical form. Aim with the mouse."],
+		["WASD / ARROWS", "Move in 8 directions (hold two keys for diagonals)."],
+		["MOUSE", "Aim. The arrow at your feet shows where you face and strike."],
 		["HOLD SHIFT + CLICK", "Shift to a highlighted shadow. Walls block travel."],
 		["E", "Emerge, use the lamp switch, or open a door."],
 		["LMB / SPACE", "Strike once. While riding, eliminate your carrier."],
 		["R / ESC / M", "Restart instantly / pause / toggle audio."]
 	]
 	for index in range(rows.size()):
-		label(rows[index][0], Vector2(40, 113 + index * 27), 10, VIOLET)
-		label(rows[index][1], Vector2(203, 113 + index * 27), 10, INK)
+		label(rows[index][0], Vector2(40, 113 + index * 22), 10, VIOLET)
+		label(rows[index][1], Vector2(203, 113 + index * 22), 10, INK)
 	draw_line(Vector2(40, 241), Vector2(600, 241), Color("3e3550"), 1)
 	label("One hit kills. Watch the amber wind-up; move before the red strike.", Vector2(40, 263), 11, CYAN)
 	label("Guards are routes. A body or a witness starts Oswald's escape.", Vector2(40, 283), 11, MUTED)
@@ -349,9 +358,8 @@ func _draw_help() -> void:
 func _draw_results() -> void:
 	var success := screen_mode == "won"
 	draw_rect(Rect2(0, 0, 640, 360), Color(0.025, 0.03, 0.065, 0.93))
-	spaced("TARGET ELIMINATED" if success else "THE DARK LET GO", Vector2(80, 58), 10, CYAN if success else Color("ef8e89"))
-	display(mission.rank if success else "One Hit. One End.", Vector2(78, 110), 32, INK if success else Color("f2c3c6"))
-	label("No shadow could hold him." if success else mission.failure_reason, Vector2(80, 135), 12, MUTED)
+	display("Mission Complete" if success else "Mission Failed", Vector2(78, 110), 32, INK if success else Color("f2c3c6"))
+	label("Target eliminated. Rank: " + mission.rank if success else mission.failure_reason, Vector2(80, 135), 12, MUTED)
 	draw_line(Vector2(80, 155), Vector2(528, 155), Color("483855"), 1)
 	var metrics := [
 		["MISSION TIME", "%02d:%05.2f" % [floori(mission.elapsed / 60), fmod(mission.elapsed, 60.0)]],
