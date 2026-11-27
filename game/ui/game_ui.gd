@@ -37,7 +37,9 @@ func _ready() -> void:
 	add_child(dialogue)
 	button("Start", Rect2(48, 178, 176, 32), ["title"], _start, true)
 	button("How to Play", Rect2(48, 218, 176, 28), ["title"], func(): show_help("title"))
-	button("Quit", Rect2(48, 254, 176, 28), ["title"], func(): get_tree().quit())
+	# A browser tab cannot be closed by the page; quitting there only freezes the canvas.
+	if not OS.has_feature("web"):
+		button("Quit", Rect2(48, 254, 176, 28), ["title"], func(): get_tree().quit())
 	button("Resume", Rect2(214, 161, 212, 32), ["pause"], resume_game, true)
 	button("Restart Mission", Rect2(214, 202, 212, 30), ["pause"], mission.request_restart)
 	button("Controls & Rules", Rect2(214, 241, 212, 30), ["pause"], func(): show_help("pause"))
@@ -107,7 +109,12 @@ func _ui_sound() -> void:
 
 func _update_dialogue_triggers() -> void:
 	# Dialogue only happens in short cutscenes; automated tests play straight through.
-	if screen_mode != "playing" or mission.phase != "playing" or mission.test_mode or mission.alarm.active:
+	if screen_mode != "playing" or mission.phase != "playing" or mission.test_mode:
+		return
+	if mission.alarm.active:
+		# Oswald shouts as he flees; skip your reply if you already said it in the study.
+		if start_cutscene("alarm") and dialogue.played.has("study"):
+			dialogue.queue = dialogue.queue.filter(func(line): return String(line[0]) != "YOU")
 		return
 	start_cutscene("mission_start")
 	if mission.level.zone_name(mission.player.global_position) == "OSWALD'S STUDY":

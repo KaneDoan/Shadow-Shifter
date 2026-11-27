@@ -9,8 +9,8 @@
     "OSWALD": "Lord Oswald"
   },
   "intro": [
-    "You are an assassin who can slip into shadows,\neven the shadows of other people.\n\nUse it to reach your target: Lord Oswald.",
-    "Any enemy dies in one hit.\n\nSo do you.",
+    "Your target: Lord Oswald, a corrupt noble\nwho abused his power to grow rich\nand massacred countless civilians.\n\nYou have been paid to end him, once and for all.",
+    "You can slip into shadows,\neven the shadows of other people.\n\nAny enemy dies in one hit. So do you.",
     "Move with WASD, diagonals included.\nAim with the mouse: the arrow at your feet\nshows where you face and strike."
   ],
   "lines": {
@@ -18,8 +18,12 @@
       ["YOU", "The kitchen garden. Their shadows will carry me in."]
     ],
     "study": [
-      ["OSWALD", "Every name in that ledger paid for this house."],
-      ["YOU", "Then yours will be the last."]
+      ["OSWALD", "Hm. Such a nice, quiet night."],
+      ["YOU", "Time to pay your debt in blood, Oswald."]
+    ],
+    "alarm": [
+      ["OSWALD", "Guards! Kill the intruder while I make my escape!"],
+      ["YOU", "Time to pay your debt in blood, Oswald."]
     ]
   }
 }

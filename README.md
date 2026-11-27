@@ -30,7 +30,7 @@ Purple rings are shadows; dim rings are inactive. Walls and closed doors block s
 
 ## Story and dialogue
 
-`game/data/dialogue.json` holds the intro cards (shown once per session after Start) and two short cutscenes: `mission_start` and `study` (confronting Lord Oswald). A cutscene plays once per run and freezes play, so neither you nor the guards move until it ends. Click, Space or Enter advances a line and Esc skips. Triggers live in `game/ui/game_ui.gd`.
+`game/data/dialogue.json` holds the intro cards (shown once per session after Start) and three short cutscenes: `mission_start`, `study` (reaching Lord Oswald unseen) and `alarm` (Oswald orders the guards to attack as he flees; your reply is dropped if you already said it in the study). A cutscene plays once per run and freezes play, so neither you nor the guards move until it ends. Click, Space or Enter advances a line and Esc skips. Triggers live in `game/ui/game_ui.gd`.
 
 ## Verify and rebuild
 
