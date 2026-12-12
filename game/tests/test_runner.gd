@@ -148,6 +148,11 @@ func settle() -> void:
 	await physics_frame
 	await physics_frame
 
+func settle_shadow_markers() -> void:
+	await settle()
+	await process_frame
+	await process_frame
+
 func _test_shadow() -> void:
 	for path in ["res://actors/player.gd", "res://world/shadow_anchor.gd", "res://systems/shadow_system.gd", "res://world/door.gd"]:
 		if not FileAccess.file_exists(path):
@@ -170,15 +175,28 @@ func _test_shadow() -> void:
 	system.register_anchor(anchor)
 	var wall := make_wall(Vector2(150, 100), Vector2(16, 80))
 	stage.add_child(wall)
-	await settle()
+	await settle_shadow_markers()
+	check(not anchor.reachable, "wall hides the reachable-shadow brackets")
 	check(not player.request_shift(anchor), "wall blocks otherwise reachable shift")
 	wall.queue_free()
 	await settle()
 	anchor.set_active(false)
+	await settle_shadow_markers()
+	check(not anchor.reachable, "inactive shadow has no dash brackets")
 	check(not player.request_shift(anchor), "inactive anchor cannot be entered")
 	anchor.set_active(true)
+	await settle_shadow_markers()
+	check(anchor.dash_ready, "reachable shadow shows ready brackets without holding Shift")
+	system.cooldown_left = 1.0
+	await settle_shadow_markers()
+	check(anchor.reachable and not anchor.dash_ready, "reachable shadow keeps dim brackets during cooldown")
+	system.cooldown_left = 0.0
+	await settle_shadow_markers()
+	check(anchor.dash_ready, "ready brackets return after cooldown")
 	check(player.request_shift(anchor), "clear active anchor accepts player")
 	check(player.is_hidden(), "successful shift hides player")
+	await settle_shadow_markers()
+	check(anchor.occupied and not anchor.reachable, "occupied shadow keeps its own marker")
 	check(player.collision_layer == 0, "hidden player has no targetable collision layer")
 	check(player.emerge(), "clear emergence succeeds")
 	check(not player.is_hidden(), "emergence restores physical state")
@@ -207,6 +225,14 @@ func _test_shadow() -> void:
 	moving.owner_actor = owner
 	owner.add_child(moving)
 	system.register_anchor(moving)
+	await settle_shadow_markers()
+	check(moving.dash_ready, "guard shadow shows ready brackets in range")
+	owner.position.x = 226.0
+	await settle_shadow_markers()
+	check(not moving.reachable, "guard shadow loses brackets as it moves out of range")
+	owner.position.x = 225.0
+	await settle_shadow_markers()
+	check(moving.dash_ready, "guard shadow regains ready brackets at the range boundary")
 	check(player.request_shift(moving), "moving anchor can be ridden")
 	owner.position += Vector2(30, 10)
 	await settle()

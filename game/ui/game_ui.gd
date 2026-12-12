@@ -301,7 +301,7 @@ func _draw_hud() -> void:
 		draw_rect(Rect2(18, 61, 322, 66), Color(0.035, 0.04, 0.085, 0.94))
 		draw_rect(Rect2(18, 61, 2, 66), VIOLET)
 		spaced("TUTORIAL", Vector2(29, 79), 9, VIOLET, 1)
-		label("Hold SHIFT and click a shadow, like the handcart's, to hide.", Vector2(29, 99), 11)
+		label("Hold SHIFT and click a bright bracketed shadow to hide.", Vector2(29, 99), 11)
 		label("Then ride the groundskeeper's shadow toward the hall.", Vector2(29, 117), 10, MUTED)
 
 func _draw_dash_icon() -> void:
@@ -350,7 +350,7 @@ func _draw_help() -> void:
 	var rows := [
 		["WASD / ARROWS", "Move in 8 directions (hold two keys for diagonals)."],
 		["MOUSE", "Aim. The arrow at your feet shows where you face and strike."],
-		["HOLD SHIFT + CLICK", "Shift to a highlighted shadow. Walls block travel."],
+		["HOLD SHIFT + CLICK", "Bright brackets mark shadows you can dash to."],
 		["E", "Emerge, use the lamp switch, or open a door."],
 		["LMB / SPACE", "Strike once. While riding, eliminate your carrier."],
 		["R / ESC / M", "Restart instantly / pause / toggle audio."]

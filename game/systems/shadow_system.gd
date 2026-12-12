@@ -24,7 +24,9 @@ func line_clear(from_pos: Vector2, to_pos: Vector2) -> bool:
 func can_shift(actor: Node, anchor: Node) -> bool:
 	if not is_instance_valid(anchor) or not is_instance_valid(actor):
 		return false
-	return Rules.can_shift(actor.global_position, anchor.global_position, anchor.active, not line_clear(actor.global_position, anchor.global_position), reach)
+	var source: Vector2 = actor.global_position
+	var target: Vector2 = anchor.global_position
+	return Rules.can_shift(source, target, anchor.active, false, reach) and line_clear(source, target)
 
 func is_ready() -> bool:
 	return cooldown_left <= 0.0
@@ -92,28 +94,31 @@ func _process(delta: float) -> void:
 	cooldown_left = maxf(0.0, cooldown_left - delta)
 	if not is_instance_valid(player):
 		return
-	var showing := Input.is_physical_key_pressed(KEY_SHIFT)
+	var alive: bool = player.is_alive()
+	var showing := alive and Input.is_physical_key_pressed(KEY_SHIFT)
+	var ready := is_ready()
 	var hover = anchor_at(get_global_mouse_position()) if showing else null
 	for anchor in anchors:
 		if not is_instance_valid(anchor):
 			continue
-		anchor.outlines_visible = showing
-		anchor.highlighted = showing and can_shift(player, anchor)
-		anchor.hovered = anchor == hover and anchor.highlighted
 		anchor.occupied = player.current_anchor == anchor
+		anchor.reachable = alive and not anchor.occupied and can_shift(player, anchor)
+		anchor.dash_ready = anchor.reachable and ready
+		anchor.outlines_visible = showing
+		anchor.hovered = anchor == hover and anchor.dash_ready
 	queue_redraw()
 
 func _draw() -> void:
 	if not is_instance_valid(player):
 		return
-	if Input.is_physical_key_pressed(KEY_SHIFT):
+	if player.is_alive() and Input.is_physical_key_pressed(KEY_SHIFT):
 		# The range ring fills in as the dash recharges.
 		var ring := Color(0.65, 0.45, 1.0, 0.38 if is_ready() else 0.16)
 		draw_arc(to_local(player.global_position), reach, 0.0, TAU, 80, ring, 1.0)
 		if not is_ready():
 			draw_arc(to_local(player.global_position), reach, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - cooldown_left / cooldown), 80, Color(0.65, 0.45, 1.0, 0.38), 1.0)
 		for anchor in anchors:
-			if is_instance_valid(anchor) and anchor.highlighted:
+			if is_instance_valid(anchor) and anchor.dash_ready:
 				draw_line(to_local(player.global_position), to_local(anchor.global_position), Color(0.6, 0.4, 0.9, 0.24), 1.0)
 	if streak_time > 0.0:
 		var alpha := streak_time / 0.15
